@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.tracing.SearchAddressBySqlIntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-01-04T12:58:22" hostname="DESKTOP-VQI0M4Q" time="19.933">
+  <properties/>
+  <testcase name="searchBySql()" classname="org.tracing.SearchAddressBySqlIntegrationTest" time="19.933"/>
+  <system-out><![CDATA[Search-by-SQL RunResult: status=COMPLETED total=99 failed=0 found=97 partial=0 duration=20 totalBytes=1056706560 totalTime=140070626336
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
