@@ -30,7 +30,7 @@ public class SearchAddressBySqlIntegrationTest {
 
 		HttpResponse<String> response = getWithBody(
 				baseUrl + "/admin/search-test/search-by-sql",
-				"id < 100");
+				"id < 50");
 
 		boolean ok = response.statusCode() >= 200 && response.statusCode() < 300;
 		assertTrue(ok, "Unexpected HTTP status: " + response.statusCode() + " body=" + response.body());
@@ -38,24 +38,24 @@ public class SearchAddressBySqlIntegrationTest {
 		JsonNode body = objectMapper.readTree(response.body());
 		assertNotNull(body);
 		assertTrue(body.hasNonNull("status"), "Missing 'status' in response: " + response.body());
-		assertTrue(body.has("total"), "Missing 'total' in response: " + response.body());
-		assertTrue(body.has("failed"), "Missing 'failed' in response: " + response.body());
-		assertTrue(body.has("found"), "Missing 'found' in response: " + response.body());
-		assertTrue(body.has("partial"), "Missing 'partial' in response: " + response.body());
-		assertTrue(body.has("duration"), "Missing 'duration' in response: " + response.body());
+		assertTrue(body.has("totalCount"), "Missing 'total' in response: " + response.body());
+		assertTrue(body.has("failedCount"), "Missing 'failed' in response: " + response.body());
+		assertTrue(body.has("foundCount"), "Missing 'found' in response: " + response.body());
+		assertTrue(body.has("partialFoundCount"), "Missing 'partialFoundCount' in response: " + response.body());
+		assertTrue(body.has("totalDurationMs"), "Missing 'duration' in response: " + response.body());
 		assertTrue(body.has("totalBytes"), "Missing 'totalBytes' in response: " + response.body());
-		assertTrue(body.has("totalTime"), "Missing 'totalTime' in response: " + response.body());
+		assertTrue(body.has("searchDurationMs"), "Missing 'totalTime' in response: " + response.body());
 
 		System.out.printf(
 				"Search-by-SQL RunResult: status=%s total=%d failed=%d found=%d partial=%d duration=%d totalBytes=%d totalTime=%d%n",
 				body.path("status").asText(),
-				body.path("total").asLong(),
-				body.path("failed").asLong(),
-				body.path("found").asLong(),
-				body.path("partial").asLong(),
-				body.path("duration").asLong(),
+				body.path("totalCount").asLong(),
+				body.path("failedCount").asLong(),
+				body.path("foundCount").asLong(),
+				body.path("partialFoundCount").asLong(),
+				body.path("totalDurationMs").asLong(),
 				body.path("totalBytes").asLong(),
-				body.path("totalTime").asLong()
+				body.path("searchDurationMs").asLong()
 		);
 	}
 
